@@ -22,4 +22,3 @@ print(
         formatter=XMLFormatter(indent=2)
     )
 )
-
