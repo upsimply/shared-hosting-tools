@@ -21,3 +21,10 @@ if (
 ) {
     return 429;
 }
+
+// Block the BytePlus bot range: 145.223.128.0/18
+if (
+    in_cidr($ip, ['145.223.128.0/18'])
+) {
+    return 429;
+}
