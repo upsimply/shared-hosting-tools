@@ -36,6 +36,18 @@ hostedsite()
     | sed -e '1s#^#--- System log ---\n#'
 ```
 
+WooCommerce logs:
+
+```bash
+mapfile -t logfiles < <(
+    hostedsite wp --path=example.com eval-file bin/list-woo-log-files.php
+)
+for logfile in "${logfiles[@]}"; do
+    filename=${logfile##*/}
+    hostedsite bin/logtail2 -f "$logfile" -o "logs/wc-logs-offset/${filename%.log}.offset"
+done
+```
+
 ## Monitoring
 
 - Apache access log
