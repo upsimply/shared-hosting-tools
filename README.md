@@ -6,6 +6,7 @@ Monitor a website on shared hosting from your server through SSH.
 
 - Set up public key SSH authentication
 - Copy binaries to `~/bin/`
+- Copy `pygtail-0.14.0/pygtail.py` to `~/bin/` (requires Python 3)
 - Copy these to `~/bin/`: ingest.php siteprotection.sh elementor-check.php list-woo-log-files.php
 - Copy wp-cli.yml to home
 - Add settings in .htaccess
@@ -26,9 +27,9 @@ hostedsite()
 }
 
 {
-    hostedsite bin/logtail2 "logs/syslog-$(date --utc -d yesterday +%F).log"
+    hostedsite python3 bin/pygtail.py "logs/syslog-$(date --utc -d yesterday +%F).log"
     if hostedsite test -f "logs/syslog-$(date --utc +%F).log"; then
-        hostedsite bin/logtail2 "logs/syslog-$(date --utc +%F).log"
+        hostedsite python3 bin/pygtail.py "logs/syslog-$(date --utc +%F).log"
     fi
 } \
     | cat --show-tabs --show-nonprinting \
@@ -44,7 +45,7 @@ mapfile -t logfiles < <(
 )
 for logfile in "${logfiles[@]}"; do
     filename=${logfile##*/}
-    hostedsite bin/logtail2 -f "$logfile" -o "logs/wc-logs-offset/${filename%.log}.offset"
+    hostedsite python3 bin/pygtail.py "$logfile" -o "logs/wc-logs-offset/${filename%.log}.offset"
 done
 ```
 
@@ -64,6 +65,7 @@ done
 ## Tool releases
 
 - https://packages.debian.org/sid/all/logtail/download
+- https://pypi.org/project/pygtail/
 - https://github.com/sharkdp/bat/releases
 - https://github.com/mdom/dategrep/releases
 - https://wp-cli.org/#installing
